@@ -1,0 +1,50 @@
+{
+ "day": "2026-12-04",
+ "generated_at": "2026-12-31T09:05:08",
+ "total": {
+  "ganados": 1,
+  "perdidos": 0,
+  "anulados": 0,
+  "pendientes": 1,
+  "n": 2,
+  "win_pct": 1.0
+ },
+ "picks": [
+  {
+   "fecha": "2026-12-04",
+   "deporte": "futbol",
+   "liga": "POR",
+   "liga_nombre": "Primeira Liga",
+   "local": "Sporting CP",
+   "visitante": "Maritimo",
+   "partido": "Sporting CP vs Maritimo",
+   "mercado": "1X2",
+   "pick": "1X2: HOME (1)",
+   "cuota": 1.1376,
+   "prob": 0.9173199211361591,
+   "ev": 0.0976,
+   "tier": "TOP PICK",
+   "estado": "GANADO",
+   "ev_alto": true,
+   "kelly_pct": 5.0
+  },
+  {
+   "fecha": "2026-12-04",
+   "deporte": "tenis",
+   "liga": "WTA",
+   "liga_nombre": "WTA Tour",
+   "local": "Teodora Kostovic",
+   "visitante": "Weronika Falkowska",
+   "partido": "Teodora Kostovic vs Weronika Falkowska",
+   "mercado": "HANDICAP SETS",
+   "pick": "Weronika Falkowska -1.5",
+   "cuota": 5.0,
+   "prob": 0.7615000000000001,
+   "ev": 2.5791,
+   "tier": "TOP PICK",
+   "estado": "PENDIENTE",
+   "ev_alto": true,
+   "kelly_pct": 5.0
+  }
+ ]
+}

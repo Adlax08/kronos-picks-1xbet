@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="h-full dark" lang="es">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta name="theme-color" content="#0B141E">
+<title>Proyecto Kronos — Predicciones deportivas</title>
+<meta name="description" content="Predicciones deportivas con probabilidad, cuota y unidades. Registro público de resultados verificables.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            /* ── Superficies ── */
+            "background": "#0B141E",
+            "surface": "#0B141E",
+            "surface-dim": "#07101A",
+            "surface-bright": "#1C4166",
+            "surface-pure": "#12273D",
+            "surface-container-lowest": "#12273D",
+            "surface-container-low": "#0F1E30",
+            "surface-container": "#1A3A58",
+            "surface-container-high": "#20466C",
+            "surface-container-highest": "#25496E",
+            "surface-variant": "#16334F",
+            "inverse-surface": "#E6F0FA",
+            "inverse-on-surface": "#0B141E",
+            /* ── Texto ── */
+            "on-background": "#E6F0FA",
+            "on-surface": "#E6F0FA",
+            "on-surface-variant": "#A6C1DC",
+            "text-muted": "#7C9BB8",
+            /* ── Acento principal (azul 1xBet) ── */
+            "primary": "#14A0FF",
+            "on-primary": "#04121E",
+            "primary-container": "#0F7FD0",
+            "on-primary-container": "#D6EEFF",
+            "primary-fixed": "#BFE4FF",
+            "primary-fixed-dim": "#7CC8FF",
+            "on-primary-fixed": "#04121E",
+            "on-primary-fixed-variant": "#0B4A7A",
+            "inverse-primary": "#8CC732",
+            "surface-tint": "#14A0FF",
+            /* ── Secundario (verde lima: cuotas / bueno) ── */
+            "secondary": "#8CC732",
+            "on-secondary": "#0A1700",
+            "secondary-container": "#25390A",
+            "on-secondary-container": "#C9EE86",
+            "secondary-fixed": "#D9F2A6",
+            "secondary-fixed-dim": "#B5E06A",
+            "on-secondary-fixed": "#0A1700",
+            "on-secondary-fixed-variant": "#344D0A",
+            "accent-gold": "#E8A93A",
+            /* ── Estados ── */
+            "accent-emerald": "#93C738",
+            "accent-crimson": "#FF5757",
+            "error": "#FF5757",
+            "on-error": "#2A0707",
+            "error-container": "#4A1414",
+            "on-error-container": "#FFB3B3",
+            /* ── Bordes ── */
+            "outline": "#4C7BA6",
+            "outline-variant": "#25496E",
+            "border-subtle": "#1A3552",
+            "tertiary": "#E6F0FA",
+            "on-tertiary": "#0B141E",
+            "tertiary-container": "#16334F",
+            "on-tertiary-container": "#A6C1DC",
+            "tertiary-fixed": "#16334F",
+            "tertiary-fixed-dim": "#25496E",
+            "on-tertiary-fixed": "#E6F0FA",
+            "on-tertiary-fixed-variant": "#A6C1DC"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.875rem",
+            "2xl": "1.125rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "8px",
+            "space-sm": "16px",
+            "space-md": "24px",
+            "space-lg": "48px",
+            "space-xl": "80px",
+            "gutter": "24px",
+            "margin": "24px"
+          },
+          "fontFamily": {
+            "display-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+            "headline": ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["JetBrains Mono", "monospace"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          "fontSize": {
+            "display-lg": ["52px", { "lineHeight": "1.05", "letterSpacing": "-0.035em", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "1.15", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "1.15", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "1.35", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "body-lg": ["17px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["14.5px", { "lineHeight": "1.55", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+</script>
+<link rel="stylesheet" href="styles.css?v=1">
+<!-- Google Analytics 4: la v3 (1xBet) no usa medición por ahora -->
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+
+<!-- ═══════════ HEADER (v3 · tema 1xBet) ═══════════ -->
+<header class="k-topbar nav-blur sticky top-0 z-50" id="topbar">
+  <div class="k-topbar-inner">
+
+    <!-- Marca -->
+    <a class="k-brand" href="#" id="brandLink" aria-label="Proyecto Kronos, inicio">
+      <span class="k-brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="#102A44"/>
+          <rect x="2.75" y="2.75" width="42.5" height="42.5" rx="12.25" stroke="#14A0FF" stroke-opacity=".45" stroke-width="1.5"/>
+          <path d="M24 8.5a15.5 15.5 0 1 1-10.96 4.54" stroke="#14A0FF" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M24 13.5a10.5 10.5 0 1 1-7.42 3.08" stroke="#14A0FF" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M24 8.5v3.2" stroke="#8CC732" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M18.5 17h3.2v14h-3.2z" fill="#14A0FF"/>
+          <path d="M22.2 23.4 29.4 17h4.1l-7.4 6.6 7.8 7.4h-4.4l-7.3-7z" fill="#E6F0FA"/>
+        </svg>
+      </span>
+      <span class="k-brand-text">
+        <span class="k-brand-word">KRONOS</span>
+        <span class="k-brand-sub">proyecto</span>
+      </span>
+    </a>
+
+    <!-- Navegación escritorio -->
+    <nav class="k-nav hidden lg:flex" aria-label="Secciones">
+      <button data-nav="dashboard" class="nav-link border-b-2 border-primary text-primary" type="button">Predicciones</button>
+      <button data-nav="cartelera" class="nav-link" type="button">Cartelera</button>
+      <button data-nav="registro" class="nav-link" type="button">Registro</button>
+      <button data-nav="modelos" class="nav-link" type="button">Modelos</button>
+    </nav>
+
+    <!-- Buscador -->
+    <div class="k-search hidden md:flex" role="search">
+      <span class="material-symbols-outlined k-search-icon" aria-hidden="true">search</span>
+      <input class="k-search-input" id="globalSearch" type="search" autocomplete="off"
+             placeholder="Buscar equipo, liga o evento…" aria-label="Buscar equipo, liga o evento">
+      <kbd class="k-search-kbd">/</kbd>
+    </div>
+
+    <!-- Acciones -->
+    <div class="k-actions">
+      <div class="k-status hidden sm:flex" id="healthWrap" title="Estado de los datos">
+        <span class="k-status-dot" id="healthDot"></span>
+        <span class="k-status-text" id="healthText">conectando…</span>
+      </div>
+      <button class="k-icon-btn" id="btnRefresh" aria-label="Actualizar predicciones" title="Forzar recálculo (ignora caché)" type="button">
+        <span class="material-symbols-outlined" id="iconRefresh">sync</span>
+      </button>
+      <button class="k-ghost-btn hidden md:inline-flex" id="btnAudit" type="button">
+        <span class="material-symbols-outlined" style="font-size:16px">query_stats</span>
+        <span id="btnAuditLabel">Recuento</span>
+      </button>
+      <div class="k-bell-wrap">
+        <button class="k-icon-btn" id="btnBell" aria-label="Notificaciones" type="button">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <span class="k-alert-dot" id="alertDot" title="Avisos"></span>
+      </div>
+      <button class="k-cta" id="btnPro" type="button">
+        <span>Acceso Pro</span>
+        <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Buscador móvil -->
+  <div class="k-search k-search-mobile md:hidden" role="search">
+    <span class="material-symbols-outlined k-search-icon" aria-hidden="true">search</span>
+    <input class="k-search-input" id="globalSearchMobile" type="search" autocomplete="off"
+           placeholder="Buscar equipo, liga o evento…" aria-label="Buscar equipo, liga o evento">
+  </div>
+</header>
+
+<!-- ═══════════ CONTENIDO ═══════════ -->
+<main class="k-main">
+
+  <!-- Banner destacado -->
+  <section class="k-hero reveal" id="heroHeader">
+    <div class="k-hero-glow" aria-hidden="true"></div>
+    <div class="k-hero-body">
+      <div class="k-hero-top">
+        <span class="k-eyebrow">
+          <span class="k-eyebrow-dot" aria-hidden="true"></span>
+          Motor Velocity Pristine v4.2
+        </span>
+        <span class="k-sponsor" title="1xBet">
+          <span class="k-sponsor-label">Presentado por</span>
+          <img class="k-sponsor-logo" src="assets/1xbet.svg" alt="1xBet" width="96" height="21">
+        </span>
+      </div>
+      <h1 class="k-hero-title">Predicciones del Día</h1>
+      <p class="k-hero-sub">
+        Modelos por deporte y liga con probabilidad, cuota y unidades. Resultados verificables
+        y registro público de los últimos 30 días.
+      </p>
+      <div class="k-hero-chips">
+        <span class="k-hero-chip"><span class="material-symbols-outlined">sports_soccer</span>Fútbol</span>
+        <span class="k-hero-chip"><span class="material-symbols-outlined">sports_baseball</span>Béisbol</span>
+        <span class="k-hero-chip"><span class="material-symbols-outlined">sports_tennis</span>Tenis</span>
+        <span class="k-hero-chip"><span class="material-symbols-outlined">sports_basketball</span>Básquet</span>
+        <span class="k-hero-chip"><span class="material-symbols-outlined">sports_football</span>NFL / NCAAF</span>
+      </div>
+    </div>
+    <div class="k-hero-side">
+      <svg class="k-hero-dial" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" stroke="#14A0FF" stroke-opacity=".22" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="66" stroke="#14A0FF" stroke-opacity=".12" stroke-width="1.5"/>
+        <path d="M100 12a88 88 0 0 1 76.2 44" stroke="#14A0FF" stroke-width="3" stroke-linecap="round"/>
+        <path d="M100 34a66 66 0 0 1 57.2 33" stroke="#8CC732" stroke-width="2" stroke-linecap="round" stroke-opacity=".75"/>
+        <path d="M100 12v14M100 174v14M12 100h14M174 100h14" stroke="#4C7BA6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M100 12v18" stroke="#93C738" stroke-width="4" stroke-linecap="round"/>
+        <path d="M100 100 152 76" stroke="#14A0FF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="7" fill="#14A0FF"/>
+        <circle cx="100" cy="100" r="22" stroke="#14A0FF" stroke-opacity=".35" stroke-width="1.5"/>
+      </svg>
+      <button class="k-hero-cta" id="heroCta" type="button">
+        Ver picks de hoy
+        <span class="material-symbols-outlined">south_east</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Barra de deportes + controles -->
+  <section class="k-panel reveal reveal-delay-1" id="controlBar">
+    <div class="k-sportbar-wrap">
+      <div class="k-sportbar" id="sportPills">
+        <div class="pill-skeleton"></div>
+        <div class="pill-skeleton"></div>
+        <div class="pill-skeleton"></div>
+      </div>
+    </div>
+
+    <div class="k-controls">
+      <div class="k-field k-field-lg">
+        <label class="k-label" for="leagueSelect">Liga</label>
+        <div class="k-select-wrap">
+          <select class="k-select" id="leagueSelect">
+            <option>Cargando…</option>
+          </select>
+          <span class="material-symbols-outlined k-select-caret">expand_more</span>
+        </div>
+      </div>
+      <div class="k-field k-field-sm">
+        <label class="k-label" for="dateInput">Fecha</label>
+        <input class="k-input" id="dateInput" type="date">
+      </div>
+      <button class="k-predict" id="btnPredict" type="button">
+        <span id="btnPredictLabel">Predecir</span>
+        <span class="material-symbols-outlined" id="iconPredict">analytics</span>
+      </button>
+    </div>
+
+    <div class="k-quickbar">
+      <span class="k-quickbar-label">Rápido</span>
+      <button class="quick-chip" data-offset="0" type="button">Hoy</button>
+      <button class="quick-chip" data-offset="1" type="button">Mañana</button>
+      <button class="quick-chip" data-offset="-1" type="button">Ayer</button>
+      <span class="k-quickbar-hint hidden sm:block" id="dateHint">Fecha local</span>
+    </div>
+  </section>
+
+  <div id="staticRoot" class="hidden"></div>
+
+  <!-- Cargando -->
+  <section id="loadingSection" class="hidden k-loading">
+    <div class="k-loading-head">
+      <span class="spinner"></span>
+      <span class="k-loading-text" id="loadingText">Consultando al modelo…</span>
+    </div>
+    <div class="k-picks-grid" id="skeletonGrid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <section id="errorSection" class="hidden k-error-wrap">
+    <div class="k-error">
+      <span class="material-symbols-outlined">error</span>
+      <div>
+        <h3>No se pudo completar la predicción</h3>
+        <p id="errorText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados -->
+  <section id="resultsSection" class="hidden">
+
+    <section class="k-block">
+      <div class="k-block-head">
+        <div class="k-block-title-wrap">
+          <h2 class="k-block-title">Picks</h2>
+          <span class="k-block-count" id="picksCount"></span>
+          <span class="k-block-hint" id="picksHint">Confianza del modelo &gt; 60%</span>
+        </div>
+        <span class="k-block-meta" id="searchCount"></span>
+      </div>
+      <div class="k-picks-grid" id="picksGrid"></div>
+    </section>
+
+    <section class="k-block" id="carteleraSection">
+      <div class="k-block-head">
+        <div class="k-block-title-wrap">
+          <h2 class="k-block-title">Cartelera</h2>
+          <span class="k-block-count" id="gamesCount"></span>
+        </div>
+        <span class="k-block-meta" id="elapsedText"></span>
+      </div>
+      <div class="k-panel k-panel-flat" id="gamesList"></div>
+    </section>
+
+    <div id="liveDayResults" class="k-block"></div>
+
+    <div id="emptyState" class="hidden k-empty">
+      <span class="material-symbols-outlined">sports</span>
+      <h3>Sin partidos pendientes</h3>
+      <p>No hay encuentros proyectados para esa fecha, liga y deporte.</p>
+    </div>
+  </section>
+
+  <!-- Recuento -->
+  <section id="auditPanel" class="hidden k-block">
+    <div class="k-block-head">
+      <h2 class="k-block-title">Recuento de Picks</h2>
+      <button class="k-icon-btn" id="auditClose" title="Cerrar" type="button">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div id="auditBody" class="k-audit-body">Cargando…</div>
+  </section>
+
+  <!-- Registro -->
+  <section class="hidden k-block" id="registroSection">
+    <div class="k-registro-head">
+      <div>
+        <span class="k-eyebrow"><span class="k-eyebrow-dot"></span>Historial público</span>
+        <h2 class="k-block-title k-block-title-lg">Registro de Picks</h2>
+        <p class="k-registro-meta" id="registroMeta">Últimos 30 días</p>
+        <p class="k-registro-note">Solo competiciones con resultados verificables (fútbol, NBA/WNBA, ATP/WTA, MLB, NFL/NCAAF). Los pendientes de otras ligas no se muestran.</p>
+      </div>
+      <div class="k-registro-actions">
+        <a class="k-ghost-btn" id="btnExcel" href="data/picks.xlsx" download>
+          <span class="material-symbols-outlined" style="font-size:16px">download</span>
+          <span>Excel</span>
+        </a>
+        <button class="k-icon-btn" id="registroClose" title="Volver" type="button">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="k-summary" id="registroSummary"></div>
+
+    <div class="k-filter-row">
+      <label class="k-label" for="registroFecha">Fecha</label>
+      <select class="k-select k-select-sm" id="registroFecha"></select>
+    </div>
+
+    <div class="k-filter-row k-filter-scroll" id="registroFilters"></div>
+    <div class="k-filter-row k-filter-scroll" id="registroEstadoFilters"></div>
+
+    <div class="k-table-wrap">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th>FECHA</th>
+            <th class="col-optional">DEPORTE</th>
+            <th>PARTIDO</th>
+            <th class="col-optional">MERCADO</th>
+            <th>PICK</th>
+            <th class="num">CUOTA</th>
+            <th class="num">PROB.</th>
+            <th class="center">ESTADO</th>
+          </tr>
+        </thead>
+        <tbody id="registroRows"></tbody>
+      </table>
+    </div>
+    <div id="registroEmpty" class="hidden k-empty">
+      <span class="material-symbols-outlined">history_toggle_off</span>
+      <p>No hay picks con ese filtro en el período.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="k-footer">
+  <div class="k-footer-inner">
+    <div class="k-footer-brand">
+      <svg viewBox="0 0 48 48" fill="none" width="26" height="26" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="#102A44"/>
+        <path d="M24 8.5a15.5 15.5 0 1 1-10.96 4.54" stroke="#14A0FF" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M24 8.5v4" stroke="#8CC732" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18.5 17h3.2v14h-3.2z" fill="#14A0FF"/>
+        <path d="M22.2 23.4 29.4 17h4.1l-7.4 6.6 7.8 7.4h-4.4l-7.3-7z" fill="#E6F0FA"/>
+      </svg>
+      <span class="k-footer-copy">© 2026 Proyecto Kronos · Velocity Pristine Analytics Engine</span>
+    </div>
+    <div class="k-footer-sponsor">
+      <span class="k-sponsor-label">Patrocinador</span>
+      <img src="assets/1xbet.svg" alt="1xBet" height="15">
+    </div>
+    <div class="k-footer-links">
+      <a href="#">Metodología</a>
+      <a href="#">Modelos predictivos</a>
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <span class="k-footer-status"><span class="k-status-dot"></span>Datos publicados</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=6"></script>
+<script src="extras.js?v=2"></script>
+</body>
+</html>

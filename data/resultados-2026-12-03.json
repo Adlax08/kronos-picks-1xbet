@@ -1,0 +1,50 @@
+{
+ "day": "2026-12-03",
+ "generated_at": "2026-12-31T09:05:08",
+ "total": {
+  "ganados": 1,
+  "perdidos": 0,
+  "anulados": 0,
+  "pendientes": 1,
+  "n": 2,
+  "win_pct": 1.0
+ },
+ "picks": [
+  {
+   "fecha": "2026-12-03",
+   "deporte": "basquet",
+   "liga": "NBA",
+   "liga_nombre": "NBA",
+   "local": "Miami Heat",
+   "visitante": "Washington Wizards",
+   "partido": "Washington Wizards @ Miami Heat",
+   "mercado": "ML",
+   "pick": "ML: HOME (Miami Heat)",
+   "cuota": 1.209,
+   "prob": 0.8289,
+   "ev": 0.0021,
+   "tier": "TOP PICK",
+   "estado": "GANADO",
+   "ev_alto": false,
+   "kelly_pct": 0.26
+  },
+  {
+   "fecha": "2026-12-03",
+   "deporte": "futbol",
+   "liga": "KSA",
+   "liga_nombre": "Saudi Pro League",
+   "local": "Al Hilal",
+   "visitante": "Al Diriyah",
+   "partido": "Al Hilal vs Al Diriyah",
+   "mercado": "1X2",
+   "pick": "1X2: HOME (1)",
+   "cuota": 1.3106,
+   "prob": 0.7987122186047924,
+   "ev": 0.0468,
+   "tier": "TOP PICK",
+   "estado": "PENDIENTE",
+   "ev_alto": false,
+   "kelly_pct": 3.77
+  }
+ ]
+}
